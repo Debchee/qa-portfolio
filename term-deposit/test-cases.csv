@@ -1,0 +1,192 @@
+Project Name:,Term Deposit Automation,,,,,,,
+Tester:,Chidinma Ubi,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+S/N,ACTORS,SCENARIO,TEST CASE,PRECONDITIONS / STEPS,EXPECTED RESULTS,ACTUAL RESULTS,STATUS,COMMENT
+SC01: LOGIN & ACCESS CONTROL,,,,,,,,
+,,,,,,,,
+TC01,Customer,Login and Access Control,Verify that the user can authenticate using valid username and valid password.,"1. Enter valid email/username 
+2. Click on Login 
+",1. User should be granted access (2) User will be directed to dashboard,,,
+TC02,,,Verify that the user can not authenticate using invalid username and invalid password.,"1. Enter invalid email/username or invalid password
+2. Click on Login 
+","1. Access should be denied and user should not be taken to the dashboard. (2) The system displays appropriate error message as ""invalid credentials""",,,
+TC03,,,Verify that the user can not authenticate using valid username and invalid password.,"1. Enter valid email/username or invalid password
+2. Click on Login 
+","1. Access should be denied and user should not be taken to the dashboard. (2) The system displays appropriate error message as ""invalid credentials""",,,
+TC04,,,Verify that the user can not authenticate using invalid username and valid password.,"1. Enter invalid email/username or valid password
+2. Click on Login 
+","1. Access should be denied and user should not be taken to the dashboard. (2) The system displays appropriate error message as ""invalid credentials""",,,
+TC05,,,Verify that the system supports role-based access control. i.e. User A => Inputter and User B => Authorizer.,1. Ensure that the users were given access based on their role.,Users should be assigned with a specific role.,,,
+TC06,,,Verify that the user can access the application with the assigned role. i.e User A as Inputter should be seen as Inputter when logged in.,"1. Enter valid email/username 
+2. Click on Login 
+",The users should be able to access the application with their assigned roles. i.e User A as Inputter should be seen as Inputter when logged in.,,,
+TC07,,,Verify that the system supports maker-checker role.,"1. Enter valid email/username 
+2. Click on Login 
+",The system should support a maker-checker role.,,,
+TC08,,,Confirm that the system prevents users from approving their own transactions where segregation of duties applies.,"1. Enter valid email/username 
+2. Click on Login 
+",The system should prevent users from approving their own transactions where segregation of duties applies.,,,
+TC09,,,Verify that the system keep records of successful and failed login attempts on the Audit trial.,Validation is done on CBA,system should successfully keep records of successful and failed login attempts on the Audit trial,,,
+TC10,,,Confirm that the system automatically terminate inactive sessions based on configured security policies.,Validation is done on CBA,system should successfully automatically terminate inactive sessions based on configured security policies.,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+,,,,,,,,
+SC02: Customer and Account Validation,,,,,,,,
+TC 11,Customer,Customer and Account Validation,"Verify that users can search for customers using customer ID, account number or customer name.","1. Login with valid details.
+2. Search using customer ID, Account number/Account name","users should successfully  search for customers using customer ID, account number or customer name.",,,
+TC 12,System,,Confirm that the system retrieves customer details from the Core Banking Application.,"1. Verification is done on CBA.
+",system should successfully  retrieve customer details from the Core Banking Application.,,,
+TC 13,Customer,,Confirm that system validates account status before initiating a deposit.,,system should successfully  validate account status before initiating a deposit,,,
+TC 14,,,Confirms that system verifies account ownership and currency.,,system should successfully  verify account ownership and currency.,,,
+TC 15,,,Verify that system confirms that the account is eligible for Term Deposit placement.,,system should successfully confirm that the account is eligible for Term Deposit placement.,,,
+TC 16,,,Verify that system validates available funds before processing.,,system should successfully  validate available funds before processing.,,,
+TC 17,,,"Verify that system prevents transactions on blocked, dormant or otherwise ineligible accounts, subject to approved banking rules.",,"system should successfully  prevent transactions on blocked, dormant or otherwise ineligible accounts, subject to approved banking rules.",,,
+SC03: Term Deposit Initiation,,,,,,,,
+TC 18,Customer,Term Deposit Initiation,Verify that authorized users can initiate deposit transactions,"1. Login with valid details. 
+2. Search using customer ID, Account number/Account name
+3. Initiate deposit transaction",Authorized users should successfuly initiate deposit transactions,,,
+TC 19,System,,"Verify that system captures the following information: 
+
+
+Customer ID        
+Customer Name     
+Debit Account        
+Deposit Amount        
+Currency        
+Value Date        
+Tenor        
+Interest Rate        
+Maturity Date        
+Interest Frequency        
+Maturity Instruction        
+Beneficiary Account        
+Remarks       
+","1. Verification is done on CBA.
+",system should correctly captures the required information,,,
+SCO4: Interest Rate Management,,,,,,,,
+TC18,System,Interest Rate Management,Verify that system maintains approved interest rates configurations,"1. Verification is done on CBA.
+",System should successfully manage interest rate configurations ,,,
+TC19,,,"Verify that system supports interest rates based on deposit amount, currency, tenor, and product type",,"System should successfully  support interest rates based on deposit amount, currency, tenor, and product type ",,,
+TC20,,,Verify that system can retrieve applicable rates from the approved rate configuration.,,System successfullyretrieve applicable rates from the approved rate configuration ,,,
+TC21,,,Verify that system can prevent unauthorized interest rate modifications.,,System  should successfully prevent unauthorized interest rate modifications ,,,
+TC22,,,Verify that system can support exceptional rates subject to appropriate approval.,,System should successfully support exceptional rates subject to appropriate approval.,,,
+TC23,,,Verify that system can maintain historical interest rate records.,,System should successfully maintain historical interest rate records.,,,
+TC24,,,Verify that system can apply the approved rate applicable to the transaction,,System should successfully apply the approved rate applicable to the transaction,,,
+SCO5: Interest Calculation,,,,,,,,
+TC25,System,Interest Calculation,"Verify that system automatically calculates expected interest based on based on the deposit amount, applicable interest rate, tenor and approved day-count convention.
+
+For simple interest calculations:
+
+Interest = Principal × Interest Rate × Time
+Where:
+•        Principal = Amount invested.
+•        Interest Rate = Annual interest rate expressed as a decimal.
+•        Time = Investment period expressed in years.
+","1. Input deposit amount
+2. System calculates interest rate based on deposit amount, applicable interes rate, tenor, and approved day-count convention",Sysytem should successfully calculate interest,,,
+TC26,,,"Verify that system supports configured day-count conventions, such as Actual/365, Actual/360 or other approved conventions.","1. Verification is done on CBA.
+","Sysytem  should successfully  support configured day-count conventions, such as Actual/365, Actual/360 or other approved conventions",,,
+TC27,,,Verify that system calculates expected maturity value,,Sysytem successfully calculates expected maturity value,,,
+TC28,,,Confirm that system applies applicable withholding tax where required,,System should successfully apply applicable withholding tax where required,,,
+TC29,,,Verify that system supports interest payment at maturity or periodic interest payment,,system successfully supports interest payment at maturity or periodic interest payment,,,
+TC30,,,Verify that system applies approved rounding rules.,,system should successfully apply approved rounding rules.,,,
+TC31,,,Verify that system displays the calculated interest before submission for approval.,,system should successfully displays the calculated interest before submission for approval.,,,
+SCO6: Maturity Date Calculation,,,,,,,,
+TC32,System,Maturity Date Calculation,verify that system automatically calculates the maturity date using the value date and selected tenor.,"1. Verification is done on CBA.
+",system should successfully automatically calculate the maturity date using the value date and selected tenor,,,
+TC33,,,"verify that system supports daily, monthly and annual tenors.",,"system should successfully support daily, monthly and annual tenors.",,,
+TC34,,,verify that system applies approved business-day conventions.,,system should successfully apply approved business-day conventions.,,,
+TC35,,,verify that system handles weekends and public holidays according to configured rules,,system should successfully handle weekends and public holidays according to configured rules,,,
+TC36,,,verify that system displayed the calculated maturity date before transaction submission.,,system should successfully display the calculated maturity date before transaction submission.,,,
+TC37,,,"verify that system prevents invalid or unsupported maturity dates.
+",,"system should successfully prevent invalid or unsupported maturity dates.
+.",,,
+SCO7: Transaction Approval Workflow,,,,,,,,
+TC38,System,Transaction Approval Workflow,Verify that system routes transactions to the appropriate authorization level,Verification is done on CBA,system should successfully route transactions to the appropriate authorization level,,,
+TC39,,,Verify that system supports single-level or multiple-level approvals.,,system should successfully support single-level or multiple-level approvals.,,,
+TC40,,,Verify that system applies approval limits based on transaction amount and user role,,system should successfully apply approval limits based on transaction amount and user role,,,
+TC41,,,Verify that  system allow approvers to approve or reject transactions.,,system should successfully  allow approvers to approve or reject transactions.,,,
+TC42,Customer,,User can approve or reject transactions,"1. User receives transaction approval request 
+2. User rejects or approvs transaction request",user should successfully approve or reject transactions,,,
+TC43,System,,Verify that system requires comments for rejected transactions.,Verification is done on CBA,system should successfully require comments for rejected transactions.,,,
+TC44,Customer,,Verify that user can leave comments for rejected transactions,"1. User rejects transaction 
+2. User inputs comments for rejection",User should successfully leave comments for rejection,,,
+TC45,System,,Verify that system notifies makers of approval or rejection decisions. i.e. User A => Inputter and User B => Authorizer.,Verification is done on CBA,system should successfully notify makers of approval or rejection decisions.,,,
+TC46,,,Verify that system prevents unauthorized transaction modification after approval.,,system should successfully prevent unauthorized transaction modification after approval,,,
+TC47,,,Verify that system maintains a complete approval history.,,system should successfully maintain a complete approval history.,,,
+SCO8: Deposit Confirmation and Advice,,,,,,,,
+TC48,System,Deposit Confirmation and Advice,"Verify that system generate a Term Deposit confirmation containing
+:
+•        Customer name.
+•        Deposit reference number.
+•        Principal amount.
+•        Interest rate.
+•        Value date.
+•        Tenor.
+•        Maturity date.
+•        Expected interest.
+•        Maturity value.
+         Applicable charges or taxes.
+•        Maturity instructions.",Verification is done on CBA,"system should successfully generate a Term Deposit confirmation
+",,,
+TC49,,,"Verify that system makes confirmation available for download, printing or delivery through approved customer communication channels.
+",,"system should successfully make confirmation available for download, printing or delivery through approved customer communication channels.
+",,,
+SCO9: Maturity Monitoring and Notifications,,,,,,,,
+TC50,System,Maturity Monitoring and Notifications,Verify that system generates maturity alerts based on configurable notification intervals,Validation is done on CBA,system should successfully generate maturity alerts based on configurable notification intervals,,,
+TC51,,,Verify that system notifies authorized users of upcoming maturities.,,system should successfully notify authorized users of upcoming maturities,,,
+TC52,,,Verify that system sends customer notifications through configured channels.,,system should successfully send customer notifications through configured channels,,,
+TC53,,,Verify that system maintains a list of deposits awaiting customer instructions.,,system should successfully maintain a list of deposits awaiting customer instructions.,,,
+TC54,,,"Verify that system generate reports on matured and overdue deposits
+",,system should successfully generate reports on matured and overdue deposits,,,
+SC10: Automatic Renewal and Rollover,,,,,,,,
+TC55,System,Automatic Renewal and Rollover,Verify that system supports principal-only renewal,Validation is done on CBA,system should successfully support principal-only renewal,,,
+TC56,,,Verify that system supports principal-plus-interest renewal.,,system should successfully support principal-plus-interest renewal.,,,
+TC57,,,Verify that system applies the approved interest rate applicable to the renewal transaction,,system successfully applies the approved interest rate applicable to the renewal transaction,,,
+TC58,,,Verify that system  generates a new deposit reference where required.,,system should successfully generate a new deposit reference where required.,,,
+TC59,,,Verify that system  calculates the new maturity date.,,sysytem should successfully calculate the new maturity date.,,,
+TC60,,,Verify that system maintains a relationship between the original and renewed deposits,,system should successfully maintain a relationship between the original and renewed deposits,,,
+TC61,,,Verify that system records the renewal transaction in the audit trail.,,system successfuuly record the renewal transaction in the audit trail.,,,
+TC62,,,Verify that system routes exceptional renewal transactions for approval,,system should successfully route exceptional renewal transactions for approval,,,
+SC11:Term Deposit Liquidation,,,,,,,,
+TC63,System,Term Deposit Liquidation,Verify that system retrieves the active Term Deposit details.,Validation is done on CBA,System should successfully retrieve the active Term Deposit details.,,,
+TC64,,,Verify that system validates the deposit status,,system should successfully validate the deposit status,,,
+TC65,,,Verify that system calculates principal and applicable interest,,system successfully calculates principal and applicable interest,,,
+TC66,,,Verify that system applies early liquidation penalties where applicable,,system should successfully apply early liquidation penalties where applicable,,,
+TC67,,,Verify that system calculates applicable withholding tax.,,system should successfully calculate applicable withholding tax.,,,
+TC68,,,Verify that system displays the liquidation amount before submission,,system successfully displays the liquidation amount before submission,,,
+TC69,,,Verify that system routes liquidation requests for approval,,system should successfully route liquidation requests for approval,,,
+TC70,,,Verify that system processes approved liquidation transactions,,system should successfully process approved liquidation transactions,,,
+TC71,,,Verify that system credits the designated beneficiary account,,system should successfully credit the designated beneficiary account,,,
+TC72,,,Verify that system updates the deposit status accordingly,,system should successfully update the deposit status accordingly,,,
+SC12: General Ledger Integration,,,,,,,,
+TC73,System,General Ledger Integration,Verify that system generates appropriate debit and credit entries,Validation is done on CBA,system should successfully generate appropriate debit and credit entries,,,
+TC74,,,"Verify that system supports principal, interest expense, interest payable, tax and penalty postings as applicable",,"system should successfully support principal, interest expense, interest payable, tax and penalty postings as applicable",,,
+TC75,,,Verify that system validates configured GL accounts,,system should successfully validate configured GL accounts,,,
+TC76,,,Verify that system ensures balanced accounting entries,,system should successfully ensure balanced accounting entries,,,
+TC77,,,Verify that system captures transaction references for reconciliation.,,system should successfully capture transaction references for reconciliation.,,,
+TC78,,,Verify that system prevents duplicate financial postings,,system should successfully prevent duplicate financial postings,,,
+TC79,,,Verify that system supports posting reversal subject to authorization,,system should successfully support posting reversal subject to authorization,,,
+TC80,,,Verify that system records failed postings for investigation and reprocessing,,system should successfully record failed postings for investigation and reprocessing,,,
+,,,,,,,,
+SC13: Reporting and Dashboard,,,,,,,,
+TC81,System,Reporting and Dashboard,Verify that system provides active Term Deposit Report,Validation is done on CBA,system should successfully provide active Term Deposit Report,,,
+TC82,,,Verify that system provides newly Created Deposit Report,,system should successfully provide newly Created Deposit Report,,,
+TC83,,,Verify that system provides Newly Created Deposit Report,,system should successfully provide Newly Created Deposit Report,,,
+TC84,,,Verify that system provides Approved Deposit Report,,system should successfully  provide Approved Deposit Report,,,
+TC85,,,Verify that system provides Rejected Transaction Report,,system should successfully provide Rejected Transaction Report.,,,
+TC86,,,Verify that system provides Maturity Due Report,,system should successfully  provide Matured Deposit Report,,,
+TC88,,,Verify that system provides Renewed Deposit Report,,system should successfully provide Renewed Deposit Report,,,
+TC89,,,Verify that system provides Liquidated Deposit Report,,system successfully provides Liquidated Deposit Report,,,
+TC90,,,Verify that system provides Interest Computation Report,,systemshould successfully  provide  Interest Computation Report,,,
+TC91,,,Verify that system provides GL Posting and Reconciliation Report,,system should successfully provide GL Posting and Reconciliation Report,,,
+TC92,,,Verify that system provides Exception and Failed Transaction Report,,system should successfully provide Exception and Failed Transaction Report,,,
+TC93,,,Verify that system provides User Activity and Audit Trail Report.,,system should successfully provide User Activity and Audit Trail Report,,,
+TC94,,,"Verify that system reports supports filtering by date, customer, account number, currency, deposit amount, tenor, transaction status and branch, where applicable",,"system should successfully reports supports filtering by date, customer, account number, currency, deposit amount, tenor, transaction status and branch, where applicable",,,
+SC14: Customer Logout/ Signout,,,,,,,,
+TC95,Customer,Customer Logout / Signout,Verify that user can log out or signout ,"1. User clicks the logout or signout button 
+2. User is logged out of the system",User should successfully logout or signout,,,
+TC96,System,Customer Logout / Signout,Verify that system successfully logs or signs the user out when prompted,Validation is done on CBA,System should successfully log user out when promted,,,
