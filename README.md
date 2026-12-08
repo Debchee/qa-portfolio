@@ -1,6 +1,6 @@
 # QA Portfolio – Chidinma Deborah Nwonye
 
-Junior QA tester (manual testing, Jira Xray, web and mobile). Looking for a QA / software testing internship in Austria or remote.
+Junior QA tester (manual testing, Jira Xray, web and mobile). Open to QA internships and junior tester roles in Austria or remote.
 
 **Live portfolio:** https://debchee.github.io/qa-portfolio/
 
