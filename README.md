@@ -27,4 +27,4 @@ Klockit is a location-based time-tracking app: admins manage staff on a web port
 Jira, Xray, Zephyr Squad, Chrome DevTools, Postman (API testing), Google Sheets, GitHub
 
 ## Contact
-debbinwonye456@gmail.com · [LinkedIn](https://www.linkedin.com/in/chidinma-deborah-nwonye-43725619a/) · Salzburg, Austria
+debbinwonye456@gmail.com · Salzburg, Austria
