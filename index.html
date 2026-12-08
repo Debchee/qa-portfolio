@@ -157,6 +157,10 @@ nav a{text-decoration:none;font-size:15px;opacity:.85}nav a:hover{opacity:1;text
 
 <style>
 .td{background:var(--soft)}
+.srcs{display:flex;flex-wrap:wrap;gap:10px;margin:-8px 0 28px}
+.src{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--band);color:#fff}
+.src:hover{text-decoration:underline}
+.src:focus-visible{outline:3px solid var(--fail);outline-offset:2px}
 .split{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px)}
 .bars{list-style:none;margin:0;padding:0}
 .bars li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 2.2em;gap:12px;align-items:center;padding:6px 0;font-size:15px}
@@ -178,6 +182,10 @@ nav a{text-decoration:none;font-size:15px;opacity:.85}nav a:hover{opacity:1;text
     <div class="sec-head">
       <h2>Term Deposit Automation: a full test suite for a banking product</h2>
       <p class="lead">I designed the test cases for automating term deposits on a core banking application (CBA), from login to the general ledger. Each case names its actor (customer or system), steps and expected result.</p>
+    </div>
+    <div class="srcs">
+      <a class="src" href="https://docs.google.com/spreadsheets/d/1D2wY3o6ncGpCBVomdR3RssIdMgTyFC1w0nJkXZBn7Bw/edit?usp=sharing">Open the test cases in Google Sheets</a>
+      <a class="src" href="https://docs.google.com/document/d/1_I9CVDnNsHtyL6fDaemWOycQxwAEPZHDaUJm3HYRpuo/edit?usp=sharing">Open the test plan in Google Docs</a>
     </div>
     <div class="split">
       <div>
